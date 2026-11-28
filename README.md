@@ -1,5 +1,5 @@
 <div align="center">
-
+  <img src="CodeFormatter.png" alt="CodeFormatter Logo" width="128" height="128" />
   <h1>CodeFormatter</h1>
   <p><strong>Fast, Lightweight, Multi-Language Command-Line Code Formatter</strong></p>
   <p>Developed by <strong>Completely Free Tools (CFT)</strong></p>
@@ -70,6 +70,82 @@ Download `CodeFormatter.exe` from the **Releases** page, place it in a permanent
 Requires **.NET 8.0 SDK**:
 
 ```bash
-git clone [https://github.com/YOUR_USERNAME/CodeFormatter.git](https://github.com/YOUR_USERNAME/CodeFormatter.git)
+git clone [https://github.com/cftsoftworks/CodeFormatter.git](https://github.com/cftsoftworks/CodeFormatter.git)
 cd CodeFormatter
 dotnet publish -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o ./publish
+```
+
+---
+
+## Usage
+
+### Format a Single File
+```bash
+CodeFormatter Program.cs
+```
+
+### Force a Specific Language Formatter
+```bash
+CodeFormatter -f:php index.php
+CodeFormatter -f:xml MainWindow.xaml
+```
+
+### Format an Entire Project Directory (Recursive)
+Automatically skips `bin`, `obj`, `.git`, `.vs`, `node_modules`, and `vendor` folders:
+```bash
+CodeFormatter "D:\Projects\MyApplication"
+```
+
+### Editor Piping (`stdin` -> `stdout`)
+```bash
+CodeFormatter -f:json < config.json
+```
+
+### Display Help & Version Info
+```bash
+CodeFormatter --help
+```
+
+---
+
+## Winc Editor Integration
+
+To integrate **CodeFormatter** into **Winc** as an external formatting command:
+
+1. Open Winc's **External Tools / Commands** settings.
+2. Set the command to:
+   ```text
+   CodeFormatter.exe
+   ```
+   *(Or specify the explicit language flag such as `CodeFormatter.exe -f:cs`, `CodeFormatter.exe -f:php`, or `CodeFormatter.exe -f:xml`.)*
+3. Enable standard input/output redirection so Winc pipes the active buffer to `CodeFormatter.exe` and replaces it with the formatted output.
+
+---
+
+## Windows Context Menu Integration (Optional)
+
+Save the following as `Add_CodeFormatter_ContextMenu.reg` and double-click it to format `.cs` files or entire folders directly from Windows Explorer (adjust the path if needed):
+
+```reg
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.cs\shell\CodeFormatter]
+@="Format Code (CodeFormatter)"
+"Icon"="C:\\Tools\\CodeFormatter\\CodeFormatter.exe,0"
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.cs\shell\CodeFormatter\command]
+@="\"C:\\Tools\\CodeFormatter\\CodeFormatter.exe\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\CodeFormatter]
+@="Format All Code Files (CodeFormatter)"
+"Icon"="C:\\Tools\\CodeFormatter\\CodeFormatter.exe,0"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\CodeFormatter\command]
+@="\"C:\\Tools\\CodeFormatter\\CodeFormatter.exe\" \"%1\""
+```
+
+---
+
+## License
+
+Released as free and open-source software under the **MIT License** by **Completely Free Tools (CFT)**.
